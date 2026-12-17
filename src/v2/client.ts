@@ -21,7 +21,7 @@ export interface V2ClientConfig extends Omit<ClientConfig, 'apiKey' | 'apiSecret
   apiSecret?: string; // Backward compatibility
 }
 
-interface SubscribeOptions<TInput extends object = object> {
+interface SubscribeOptions<TInput = unknown> {
   input: TInput;
   webhook?: {
     url: string;
@@ -263,7 +263,7 @@ export function createHiggsfieldClient(
       let formattedEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
 
       // Build request body - send input directly (not wrapped in params)
-      const requestBody: Record<string, unknown> = { ...input };
+      const requestBody: Record<string, unknown> = { ...(input as Record<string, unknown> | undefined) };
 
       // Add webhook as query parameter if provided
       if (webhook) {

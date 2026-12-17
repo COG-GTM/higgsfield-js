@@ -55,7 +55,7 @@ export interface SoulIdCreateData {
 }
 
 export interface GenerateParams {
-  [key: string]: unknown;
+  [key: string]: any;
 }
 
 export interface WebhookPayload {
