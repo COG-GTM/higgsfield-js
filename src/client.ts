@@ -41,8 +41,8 @@ export class HiggsfieldClient {
         type: string;
         loc: string[];
         msg: string;
-        input?: any;
-        ctx?: Record<string, any>;
+        input?: unknown;
+        ctx?: Record<string, unknown>;
       }> }>) => {
         if (error.response?.status === 401) {
           throw new AuthenticationError('Invalid API credentials');
@@ -76,7 +76,7 @@ export class HiggsfieldClient {
       withPolling?: boolean;
     }
   ): Promise<JobSet> {
-    const requestBody: any = { params };
+    const requestBody: { params: GenerateParams; webhook?: WebhookPayload } = { params };
     
     // Only include webhook if provided
     if (options?.webhook) {

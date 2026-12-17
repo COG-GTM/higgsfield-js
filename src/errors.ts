@@ -21,9 +21,9 @@ export class CredentialsMissedError extends HiggsfieldError {
 
 export class APIError extends HiggsfieldError {
   statusCode?: number;
-  responseData?: any;
+  responseData?: unknown;
 
-  constructor(message: string, statusCode?: number, responseData?: any) {
+  constructor(message: string, statusCode?: number, responseData?: unknown) {
     super(message);
     this.name = 'APIError';
     this.statusCode = statusCode;
@@ -51,8 +51,8 @@ interface ValidationErrorDetail {
   type: string;
   loc: string[];
   msg: string;
-  input?: any;
-  ctx?: Record<string, any>;
+  input?: unknown;
+  ctx?: Record<string, unknown>;
 }
 
 export class ValidationError extends APIError {
