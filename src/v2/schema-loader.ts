@@ -5,13 +5,13 @@ import { ModelSchema } from './types';
  * This converts the JSON Schema format to a structure that can be used
  * for runtime type validation and TypeScript type inference
  */
-export function createTypeMapFromSchemas(schemas: ModelSchema[]): Record<string, any> {
-  const typeMap: Record<string, any> = {};
+export function createTypeMapFromSchemas(schemas: ModelSchema[]): Record<string, unknown> {
+  const typeMap: Record<string, unknown> = {};
   
   for (const schema of schemas) {
     // Convert JSON schema properties to a flat structure
     // This creates a type-safe structure based on the schema
-    const inputType: Record<string, any> = {};
+    const inputType: Record<string, unknown> = {};
     
     if (schema.inputSchema && schema.inputSchema.properties) {
       for (const [key, prop] of Object.entries(schema.inputSchema.properties)) {
@@ -47,7 +47,7 @@ export function createTypeMapFromSchemas(schemas: ModelSchema[]): Record<string,
  * Validates input against a schema
  */
 export function validateInputAgainstSchema(
-  input: any,
+  input: Record<string, unknown>,
   schema: ModelSchema
 ): { valid: boolean; errors: string[] } {
   const errors: string[] = [];

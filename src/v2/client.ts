@@ -21,7 +21,7 @@ export interface V2ClientConfig extends Omit<ClientConfig, 'apiKey' | 'apiSecret
   apiSecret?: string; // Backward compatibility
 }
 
-interface SubscribeOptions<TInput = any> {
+interface SubscribeOptions<TInput = unknown> {
   input: TInput;
   webhook?: {
     url: string;
@@ -35,7 +35,7 @@ export interface HiggsfieldClient {
 
   subscribe<TEndpoint extends string>(
     endpoint: TEndpoint,
-    options: SubscribeOptions<any>
+    options: SubscribeOptions
   ): Promise<V2Response>;
 
   configure(config: V2ClientConfig): void;
@@ -54,7 +54,7 @@ const globalState: ClientState = {};
 
 function checkBrowserEnvironment(): void {
   // Check if we're in a browser environment
-  const isBrowser = typeof (globalThis as any).window !== 'undefined';
+  const isBrowser = typeof (globalThis as { window?: unknown }).window !== 'undefined';
   if (isBrowser) {
     throw new BrowserNotSupportedError();
   }
@@ -89,7 +89,7 @@ function initializeClient(config?: V2ClientConfig): {
 
   // Create config without credentials fields for Config class
   const configForConfig = { ...config };
-  delete (configForConfig as any).credentials;
+  delete configForConfig.credentials;
 
   const cfg = new Config(configForConfig);
 
@@ -124,7 +124,7 @@ function initializeClient(config?: V2ClientConfig): {
   // Only set User-Agent in Node.js environment (browsers don't allow it)
   // Check if we're in a browser by checking for window object
   // Obfuscate the User-Agent string to avoid exposing it in source
-  const isBrowser = typeof (globalThis as any).window !== 'undefined';
+  const isBrowser = typeof (globalThis as { window?: unknown }).window !== 'undefined';
   if (!isBrowser && typeof process !== 'undefined' && process.versions?.node) {
     // Obfuscated User-Agent string - constructed at runtime to avoid string literals
     // higgsfield-server-js/2.0
@@ -159,8 +159,8 @@ function initializeClient(config?: V2ClientConfig): {
               type: string;
               loc: string[];
               msg: string;
-              input?: any;
-              ctx?: Record<string, any>;
+              input?: unknown;
+              ctx?: Record<string, unknown>;
             }>;
       }>
     ) => {
@@ -251,7 +251,7 @@ export function createHiggsfieldClient(
 
     async subscribe<TEndpoint extends string>(
       endpoint: TEndpoint,
-      options: SubscribeOptions<any>
+      options: SubscribeOptions
     ): Promise<V2Response> {
       ensureInitialized();
       const client = state.client!;
@@ -263,7 +263,7 @@ export function createHiggsfieldClient(
       let formattedEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
 
       // Build request body - send input directly (not wrapped in params)
-      const requestBody: any = { ...input };
+      const requestBody: Record<string, unknown> = { ...(input as Record<string, unknown> | undefined) };
 
       // Add webhook as query parameter if provided
       if (webhook) {
